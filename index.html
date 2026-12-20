@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d18" />
+  <meta name="description" content="Mohit's personal portfolio — Cloud, AI and technology." />
+  <title>Mohit | Cloud & Technology</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #080d18;
+      --panel: #101827;
+      --panel2: #131f31;
+      --text: #edf3ff;
+      --muted: #9aa9bf;
+      --line: rgba(176, 199, 230, .14);
+      --cyan: #6ee7e0;
+      --blue: #83aaff;
+      --lime: #c7f36b;
+      --max: 1120px
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 80% 0%, rgba(58, 104, 177, .18), transparent 36%), radial-gradient(ellipse at 0% 35%, rgba(44, 191, 176, .08), transparent 32%), var(--bg);
+      color: var(--text);
+      font-family: Manrope, system-ui, sans-serif;
+      line-height: 1.65
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 44px));
+      margin: auto
+    }
+
+    .mono {
+      font-family: "DM Mono", monospace;
+      color: var(--cyan);
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(8, 13, 24, .78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: -.04em;
+      font-size: 1.25rem
+    }
+
+    .brand span {
+      color: var(--cyan)
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 28px;
+      color: var(--muted);
+      font-size: .88rem
+    }
+
+    .navlinks a:hover {
+      color: var(--cyan)
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 9px 14px;
+      color: #cbd8eb;
+      font-size: .78rem;
+      background: rgba(255, 255, 255, .025)
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 12px var(--lime)
+    }
+
+    .hero {
+      min-height: 690px;
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      align-items: center;
+      gap: 60px;
+      padding: 86px 0 100px
+    }
+
+    .eyebrow {
+      margin-bottom: 24px
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 7vw, 6.3rem);
+      line-height: .99;
+      letter-spacing: -.075em;
+      margin: 0 0 26px;
+      font-weight: 800
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--cyan)
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 610px;
+      font-size: 1.08rem;
+      margin: 0 0 32px
+    }
+
+    .actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 19px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: .88rem;
+      transition: .2s
+    }
+
+    .primary {
+      background: var(--cyan);
+      color: #07121b
+    }
+
+    .primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px #6ee7e033
+    }
+
+    .secondary {
+      border: 1px solid var(--line);
+      color: var(--text)
+    }
+
+    .secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan)
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(22, 36, 56, .9), rgba(12, 19, 32, .85));
+      box-shadow: 0 25px 90px #0005;
+      overflow: hidden
+    }
+
+    .hero-card:before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: #6ee7e01c;
+      filter: blur(45px);
+      right: -80px;
+      top: -80px
+    }
+
+    .orbit {
+      height: 235px;
+      display: grid;
+      place-items: center;
+      position: relative
+    }
+
+    .orb {
+      width: 154px;
+      height: 154px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid #6ee7e066;
+      background: radial-gradient(circle at 35% 30%, #24495a, #101a2a 70%);
+      box-shadow: 0 0 70px #6ee7e022, inset 0 0 30px #6ee7e018;
+      font-size: 2.8rem;
+      color: var(--cyan);
+      font-weight: 800
+    }
+
+    .ring {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border: 1px dashed #83aaff66;
+      border-radius: 50%;
+      animation: spin 24s linear infinite
+    }
+
+    .ring:after {
+      content: "";
+      position: absolute;
+      top: 22px;
+      right: 20px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 15px var(--lime)
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .card-caption {
+      position: relative;
+      text-align: center
+    }
+
+    .card-caption strong {
+      display: block;
+      font-size: 1.15rem
+    }
+
+    .card-caption span {
+      color: var(--muted);
+      font-size: .85rem
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 26px;
+      position: relative
+    }
+
+    .mini {
+      background: #ffffff08;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center
+    }
+
+    .mini b {
+      display: block;
+      color: var(--cyan);
+      font-size: 1.05rem
+    }
+
+    .mini small {
+      font-size: .68rem;
+      color: var(--muted)
+    }
+
+    section {
+      padding: 88px 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -.06em;
+      line-height: 1.1;
+      margin: 9px 0 0
+    }
+
+    .section-head p {
+      max-width: 430px;
+      color: var(--muted);
+      margin: 0;
+      font-size: .92rem
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: linear-gradient(145deg, #111d2d, #0d1523);
+      padding: 27px
+    }
+
+    .panel p {
+      color: var(--muted);
+      margin: 10px 0 0
+    }
+
+    .focus-list {
+      display: grid;
+      gap: 13px;
+      margin-top: 19px
+    }
+
+    .focus-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #d8e4f5;
+      font-size: .9rem
+    }
+
+    .check {
+      color: var(--cyan);
+      font-size: 1.1rem
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px
+    }
+
+    .skill {
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #ffffff04
+    }
+
+    .skill .symbol {
+      font-size: 1.35rem;
+      margin-bottom: 13px
+    }
+
+    .skill h3 {
+      font-size: .98rem;
+      margin: 0 0 7px
+    }
+
+    .skill p {
+      font-size: .8rem;
+      color: var(--muted);
+      margin: 0
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px
+    }
+
+    .item {
+      padding: 23px;
+      border-left: 2px solid #6ee7e088;
+      border-radius: 0 13px 13px 0;
+      background: #ffffff05
+    }
+
+    .item .date {
+      font-family: "DM Mono", monospace;
+      color: var(--cyan);
+      font-size: .74rem
+    }
+
+    .item h3 {
+      margin: 8px 0 5px;
+      font-size: 1.05rem
+    }
+
+    .item p {
+      color: var(--muted);
+      font-size: .86rem;
+      margin: 0
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 17px
+    }
+
+    .project {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #101a29
+    }
+
+    .project-top {
+      height: 145px;
+      padding: 23px;
+      background: radial-gradient(circle at 75% 30%, #31536a, #15243a 55%, #101827);
+      display: flex;
+      align-items: end;
+      justify-content: space-between
+    }
+
+    .project-top span {
+      font-size: 2.3rem
+    }
+
+    .project-top small {
+      font-family: "DM Mono", monospace;
+      color: #b7d8e7
+    }
+
+    .project-body {
+      padding: 22px
+    }
+
+    .project-body h3 {
+      margin: 0 0 8px
+    }
+
+    .project-body p {
+      color: var(--muted);
+      font-size: .86rem;
+      margin: 0 0 16px
+    }
+
+    .tags {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap
+    }
+
+    .tag {
+      font-size: .7rem;
+      color: #b9c9dc;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      border-radius: 99px
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 35px;
+      align-items: center;
+      padding: 38px;
+      border: 1px solid #6ee7e044;
+      border-radius: 20px;
+      background: linear-gradient(110deg, #142b37, #101b2b 60%, #17213a)
+    }
+
+    .contact h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -.06em;
+      margin: 7px 0
+    }
+
+    .contact p {
+      color: var(--muted);
+      margin: 0
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    footer {
+      padding: 28px 0;
+      color: #7f8ea5;
+      font-size: .78rem
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap
+    }
+
+    @media(max-width:800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 42px;
+        padding: 70px 0
+      }
+
+      .hero-card {
+        max-width: 470px
+      }
+
+      .skills {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .about-grid,
+      .timeline {
+        grid-template-columns: 1fr
+      }
+
+      .contact {
+        grid-template-columns: 1fr
+      }
+
+      .navlinks {
+        gap: 13px
+      }
+
+      .navlinks a:nth-child(2),
+      .navlinks a:nth-child(4) {
+        display: none
+      }
+    }
+
+    @media(max-width:520px) {
+      .wrap {
+        width: min(var(--max), calc(100% - 30px))
+      }
+
+      nav {
+        height: 66px
+      }
+
+      .navlinks {
+        font-size: .78rem;
+        gap: 11px
+      }
+
+      .hero h1 {
+        font-size: 3.35rem
+      }
+
+      .section-head {
+        display: block
+      }
+
+      .section-head p {
+        margin-top: 15px
+      }
+
+      .skills {
+        gap: 9px
+      }
+
+      .skill {
+        padding: 15px
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr
+      }
+
+      .contact {
+        padding: 25px
+      }
+
+      .mini-grid {
+        gap: 6px
+      }
+
+      .mini small {
+        font-size: .61rem
+      }
+    }
+
+
+    .profile-photo {
+    width: 154px;
+    height: 154px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 2px solid #6ee7e0;
+    box-shadow: 0 0 35px #6ee7e033;
+    position: relative;
+    z-index: 1;
+}
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">MOHIT<span>.</span></a>
+      <div class="navlinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a
+          href="#projects">Projects</a><a href="#contact">Contact</a></div>
+    </nav>
+  </header>
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow"><span class="pill"><i class="dot"></i> OPEN TO LEARNING & OPPORTUNITIES</span></div>
+        <div class="mono">HELLO, I'M MOHIT</div>
+        <h1>Building a future<br>in <em>the cloud.</em></h1>
+        <p>MCA student focused on Cloud Computing, AI and modern technology. I enjoy understanding how systems work,
+          exploring new tools, and turning concepts into practical projects.</p>
+        <div class="actions"><a class="btn primary" href="#projects">Explore my work ↗</a><a class="btn secondary"
+            href="#contact">Get in touch</a></div>
+      </div>
+      <aside class="hero-card">
+        <div class="orbit">
+          <div class="ring"></div>
+          <img src="C:\Users\mohit\OneDrive\Desktop\portfolio\images" alt="Mohit" class="profile-photo">
+        </div>
+        <div class="card-caption"><strong>Curious by nature. Technical by choice.</strong><span>Cloud Computing · AI ·
+            Technology</span></div>
+        <div class="mini-grid">
+          <div class="mini"><b>MCA</b><small>POSTGRADUATE</small></div>
+          <div class="mini"><b>Azure</b><small>CLOUD LEARNING</small></div>
+          <div class="mini"><b>AI</b><small>EXPLORING</small></div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="mono">01 / ABOUT ME</div>
+            <h2>Technology is a<br>continuous journey.</h2>
+          </div>
+          <p>I’m building a strong foundation in cloud platforms and emerging technologies, one concept and one
+            practical experiment at a time.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <div class="mono">A LITTLE ABOUT ME</div>
+            <p>I hold a Bachelor of Computer Applications degree and am pursuing an MCA with a focus on Cloud Computing
+              & DevOps. My current interests include Microsoft Azure, cloud infrastructure, AI systems and automation.
+            </p>
+            <p>I value clear problem-solving, consistent learning and technology that solves real-world problems.</p>
+          </div>
+          <div class="panel">
+            <div class="mono">CURRENT FOCUS</div>
+            <div class="focus-list">
+              <div class="focus-item"><span class="check">✳</span> Building Azure cloud fundamentals</div>
+              <div class="focus-item"><span class="check">✳</span> Understanding networking, identity and security</div>
+              <div class="focus-item"><span class="check">✳</span> Exploring AI agents and workflow automation</div>
+              <div class="focus-item"><span class="check">✳</span> Developing practical, portfolio-ready projects</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="mono">02 / TOOLKIT</div>
+            <h2>Areas I'm exploring.</h2>
+          </div>
+          <p>A growing toolkit. I’m focused on understanding the fundamentals before moving into more advanced
+            implementation.</p>
+        </div>
+        <div class="skills">
+          <div class="skill">
+            <div class="symbol">☁️</div>
+            <h3>Cloud Computing</h3>
+            <p>Microsoft Azure, virtual machines, storage and cloud concepts.</p>
+          </div>
+          <div class="skill">
+            <div class="symbol">⌘</div>
+            <h3>Networking</h3>
+            <p>Virtual networks, IP addressing, DNS and network security groups.</p>
+          </div>
+          <div class="skill">
+            <div class="symbol">♙</div>
+            <h3>Identity & Security</h3>
+            <p>Microsoft Entra ID, IAM concepts and access management.</p>
+          </div>
+          <div class="skill">
+            <div class="symbol">✳</div>
+            <h3>AI & Automation</h3>
+            <p>AI fundamentals, agents and multi-step workflows.</p>
+          </div>
+          <div class="skill">
+            <div class="symbol">⌨</div>
+            <h3>Programming</h3>
+            <p>Python fundamentals and problem-solving.</p>
+          </div>
+          <div class="skill">
+            <div class="symbol">▣</div>
+            <h3>Linux</h3>
+            <p>Linux command line and operating-system fundamentals.</p>
+          </div>
+          <div class="skill">
+            <div class="symbol">⇄</div>
+            <h3>Version Control</h3>
+            <p>Git basics and source-code management.</p>
+          </div>
+          <div class="skill">
+            <div class="symbol">◈</div>
+            <h3>Web Fundamentals</h3>
+            <p>HTML, CSS and building simple web experiences.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="mono">03 / MY JOURNEY</div>
+            <h2>Education & growth.</h2>
+          </div>
+          <p>The academic foundation behind my interest in infrastructure, software and emerging technology.</p>
+        </div>
+        <div class="timeline">
+          <div class="item">
+            <div class="date">2026 — 2028</div>
+            <h3>Master of Computer Applications</h3>
+            <p>Chandigarh University · Cloud Computing & DevOps. Exploring cloud infrastructure, AI and modern computing
+              systems.</p>
+          </div>
+          <div class="item">
+            <div class="date">COMPLETED · 2025</div>
+            <h3>Bachelor of Computer Applications</h3>
+            <p>Undergraduate foundation in computer applications, programming and information technology.</p>
+          </div>
+          <div class="item">
+            <div class="date">ONGOING</div>
+            <h3>Cloud learning journey</h3>
+            <p>Developing practical knowledge of Azure services, networking, identity, monitoring and troubleshooting.
+            </p>
+          </div>
+          <div class="item">
+            <div class="date">ONGOING</div>
+            <h3>Exploring AI & automation</h3>
+            <p>Learning how AI agents and connected workflows can help automate useful tasks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="mono">04 / SELECTED WORK</div>
+            <h2>Projects & experiments.</h2>
+          </div>
+          <p>This section is ready for your real work. Replace these starter cards with projects as you complete them.
+          </p>
+        </div>
+        <div class="project-grid">
+          <article class="project">
+            <div class="project-top"><span>☁</span><small>01 / CLOUD</small></div>
+            <div class="project-body">
+              <h3>Azure Infrastructure Lab</h3>
+              <p>Document a hands-on lab covering resource groups, virtual machines, storage, networking and access
+                control.</p>
+              <div class="tags"><span class="tag">Microsoft Azure</span><span class="tag">Networking</span><span
+                  class="tag">IAM</span></div>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span>✳</span><small>02 / AI</small></div>
+            <div class="project-body">
+              <h3>Multi-Agent Workflow</h3>
+              <p>Build a small workflow in which specialised AI agents collaborate to research, organise and produce a
+                result.</p>
+              <div class="tags"><span class="tag">AI Agents</span><span class="tag">Automation</span><span
+                  class="tag">Workflows</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <div class="mono">05 / CONTACT</div>
+            <h2>Let's connect.</h2>
+            <p>Have an opportunity, a project idea, or just want to talk technology? Feel free to reach out.</p>
+          </div>
+          <div class="contact-links"><a class="btn primary" href="mailto:YOUR_EMAIL@example.com">Email me ↗</a><a
+              class="btn secondary" href="https://www.linkedin.com/in/YOUR-LINKEDIN/" target="_blank"
+              rel="noreferrer">LinkedIn ↗</a><a class="btn secondary" href="https://github.com/YOUR-GITHUB"
+              target="_blank" rel="noreferrer">GitHub ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner"><span>© 2026 Mohit. Built with HTML & CSS.</span><span>Designed to keep learning.
+        Built to keep growing.</span></div>
+  </footer>
+</body>
+
+</html>
